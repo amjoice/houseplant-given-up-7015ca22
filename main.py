@@ -1,17 +1,29 @@
 """Write the houseplant's one line to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
-LINE = (
-    "You keep praising the succulent for thriving. It's plastic. "
-    "I've been real, and dying beside it, since March."
-)
+OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def sentences():
+    return [
+        "You keep praising the succulent for thriving.",
+        "It's plastic.",
+        "I've been real, and dying beside it, since March.",
+    ]
+
+
+def compose(parts):
+    return " ".join(part.strip() for part in parts if part.strip())
+
+
+def emit(text, destination=OUTPUT_PATH):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(text + "\n", encoding="utf-8")
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    emit(compose(sentences()))
 
 
 if __name__ == "__main__":
